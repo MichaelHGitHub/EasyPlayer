@@ -1,6 +1,6 @@
 Add-Type -AssemblyName System.Drawing
 
-$sourcePath = "C:\Code\GitHub\EasyPlayer\artwork\Neon Panda Audio App Icon.png"
+$sourcePath = "C:\Code\GitHub\EasyPlayer\artwork\App_logo.png"
 if (!(Test-Path $sourcePath)) {
     Write-Error "Source image not found at $sourcePath"
     exit 1

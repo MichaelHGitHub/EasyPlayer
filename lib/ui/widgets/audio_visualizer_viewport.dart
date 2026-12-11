@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import '../../controllers/caption_controller.dart';
 import '../../controllers/player_controller.dart';
@@ -203,7 +203,7 @@ class _AudioVisualizerViewportState extends State<AudioVisualizerViewport> {
                               child: item?.coverArtPath != null && File(item!.coverArtPath!).existsSync()
                                   ? Image.file(File(item.coverArtPath!), fit: BoxFit.cover)
                                   : Image.asset(
-                                      'artwork/logo_transparent.png',
+                                      'artwork/App_logo.png',
                                       fit: BoxFit.contain,
                                       errorBuilder: (_, __, ___) => const Icon(
                                         Icons.music_note,

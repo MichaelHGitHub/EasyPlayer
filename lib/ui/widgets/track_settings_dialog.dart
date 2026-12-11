@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../controllers/caption_controller.dart';
 import '../../controllers/player_controller.dart';
 import '../../l10n/app_localizations.dart';
@@ -81,7 +81,7 @@ class _TrackSettingsDialogState extends State<TrackSettingsDialog> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(l10n.transcriptMissing),
-                          duration: Duration(seconds: 3),
+                          duration: const Duration(seconds: 3),
                         ),
                       );
                     }

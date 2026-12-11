@@ -2,7 +2,7 @@ import 'package:easy_player/controllers/player_controller.dart';
 import 'package:easy_player/controllers/playlist_controller.dart';
 import 'package:easy_player/l10n/app_localizations.dart';
 import 'package:easy_player/ui/widgets/playlist_drawer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _StubPlayerController implements PlayerController {

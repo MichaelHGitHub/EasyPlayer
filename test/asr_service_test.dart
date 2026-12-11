@@ -5,9 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('WavParser parses 16kHz mono WAV correctly', () {
     // Construct a valid 16kHz mono 16-bit PCM WAV file in memory
-    final sampleCount = 1600; // 0.1 seconds of audio
-    final dataSize = sampleCount * 2;
-    final fileSize = 44 + dataSize;
+    const sampleCount = 1600; // 0.1 seconds of audio
+    const dataSize = sampleCount * 2;
+    const fileSize = 44 + dataSize;
     final bytes = Uint8List(fileSize);
     final bd = ByteData.sublistView(bytes);
 

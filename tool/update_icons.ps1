@@ -1,6 +1,6 @@
 Add-Type -AssemblyName System.Drawing
 
-$srcPath = "C:\Code\GitHub\EasyPlayer\artwork\Neon Panda Play Icon.png"
+$srcPath = "C:\Code\GitHub\EasyPlayer\artwork\App_logo.png"
 if (!(Test-Path $srcPath)) {
     $srcPath = "C:\Code\GitHub\EasyPlayer\artwork\logo_transparent.png"
 }

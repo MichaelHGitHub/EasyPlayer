@@ -5,7 +5,7 @@ import 'package:easy_player/l10n/app_localizations.dart';
 import 'package:easy_player/models/subtitle_cue.dart';
 import 'package:easy_player/services/sidecar_detector.dart';
 import 'package:easy_player/ui/widgets/transcript_sidebar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FakePlayerController implements PlayerController {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../controllers/caption_controller.dart';
 import '../../controllers/player_controller.dart';
 import '../../core/constants/settings_keys.dart';
@@ -72,7 +72,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         title: Row(
           children: [
             Image.asset(
-              'artwork/logo_transparent.png',
+              'artwork/App_logo.png',
               width: 36,
               height: 36,
               errorBuilder: (_, __, ___) => const Icon(Icons.play_circle_fill, color: Color(0xFF818CF8)),
@@ -83,13 +83,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            Container(
+              width: 88,
+              height: 88,
+              margin: const EdgeInsets.only(bottom: 16),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(18),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF6366F1).withValues(alpha: 0.35),
+                    blurRadius: 20,
+                    spreadRadius: 2,
+                  ),
+                ],
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: Image.asset(
+                'artwork/App_logo.png',
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => const Icon(
+                  Icons.play_circle_fill,
+                  size: 72,
+                  color: Color(0xFF818CF8),
+                ),
+              ),
+            ),
             Text(l10n.aboutVersion, style: const TextStyle(color: Colors.white70, fontSize: 13)),
             const SizedBox(height: 8),
             Text(l10n.developerName, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            Text(l10n.aboutDescription, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+            Text(l10n.aboutDescription, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70, fontSize: 12)),
             const SizedBox(height: 12),
             Text(l10n.copyright, style: const TextStyle(color: Colors.white38, fontSize: 11)),
           ],
@@ -312,7 +337,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // Section: About
           _buildSectionHeader(l10n.about),
           ListTile(
-            leading: const Icon(Icons.info_outline, color: Color(0xFF818CF8)),
+            leading: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: Image.asset(
+                'artwork/App_logo.png',
+                width: 28,
+                height: 28,
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => const Icon(Icons.info_outline, color: Color(0xFF818CF8)),
+              ),
+            ),
             title: Text(l10n.about, style: const TextStyle(color: Colors.white)),
             subtitle:
                 Text('${l10n.developerName} • ${l10n.aboutVersion}', style: const TextStyle(color: Colors.white54)),

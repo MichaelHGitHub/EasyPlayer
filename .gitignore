@@ -9,8 +9,9 @@
 .history
 .svn/
 
-# IntelliJ / Android Studio
+# IntelliJ / Android Studio & VS Code
 .idea/
+.vscode/
 *.iml
 *.iws
 *.ipr

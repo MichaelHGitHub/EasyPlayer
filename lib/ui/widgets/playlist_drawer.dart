@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide RepeatMode;
+import 'package:material_ui/material_ui.dart' hide RepeatMode;
 import '../../controllers/player_controller.dart';
 import '../../controllers/playlist_controller.dart';
 import '../../l10n/app_localizations.dart';
@@ -157,7 +157,7 @@ class PlaylistDrawer extends StatelessWidget {
                         return ListTile(
                           dense: true,
                           selected: isCurrent,
-                          selectedTileColor: const Color(0xFF6366F1).withOpacity(0.2),
+                          selectedTileColor: const Color(0xFF6366F1).withValues(alpha: 0.2),
                           leading: Icon(
                             item.isVideo ? Icons.movie : Icons.audiotrack,
                             color: isCurrent ? const Color(0xFF818CF8) : Colors.white54,

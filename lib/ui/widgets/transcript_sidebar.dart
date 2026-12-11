@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:file_selector/file_selector.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:path_provider/path_provider.dart';
 import '../../controllers/ab_repeat_controller.dart';
@@ -288,7 +288,7 @@ class _TranscriptSidebarState extends State<TranscriptSidebar> {
                         l10n.transcriptSidebar,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.white),
+                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.white),
                       ),
                     ),
                     Row(
@@ -426,7 +426,7 @@ class _TranscriptSidebarState extends State<TranscriptSidebar> {
                   decoration: BoxDecoration(
                     color: const Color(0xFF1E1B4B),
                     borderRadius: BorderRadius.circular(8.0),
-                    border: Border.all(color: const Color(0xFF6366F1).withOpacity(0.5)),
+                    border: Border.all(color: const Color(0xFF6366F1).withValues(alpha: 0.5)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -532,9 +532,9 @@ class _TranscriptSidebarState extends State<TranscriptSidebar> {
                           return Container(
                             key: _cueItemKeys.putIfAbsent(index, () => GlobalKey()),
                             color: isActive
-                                ? const Color(0xFF6366F1).withOpacity(0.25)
+                                ? const Color(0xFF6366F1).withValues(alpha: 0.25)
                                 : isSearchMatch
-                                    ? const Color(0xFFEAB308).withOpacity(0.15)
+                                    ? const Color(0xFFEAB308).withValues(alpha: 0.15)
                                     : Colors.transparent,
                             child: InkWell(
                               onTap: () {
@@ -583,7 +583,7 @@ class _TranscriptSidebarState extends State<TranscriptSidebar> {
                                               child: Container(
                                                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
                                                 decoration: BoxDecoration(
-                                                  color: const Color(0xFF0284C7).withOpacity(0.4),
+                                                  color: const Color(0xFF0284C7).withValues(alpha: 0.4),
                                                   borderRadius: BorderRadius.circular(2),
                                                 ),
                                                 child: Text(l10n.edited,

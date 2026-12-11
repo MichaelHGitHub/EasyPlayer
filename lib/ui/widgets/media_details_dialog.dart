@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../../controllers/player_controller.dart';
 import '../../l10n/app_localizations.dart';
@@ -200,8 +200,8 @@ class _MediaDetailsDialogState extends State<MediaDetailsDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Cover Art image thumbnail if available
-              if (!isVideo && _resolvedCoverPath != null && File(_resolvedCoverPath!).existsSync()) ...[
+              // Cover Art image thumbnail (or fallback app logo)
+              if (!isVideo) ...[
                 Center(
                   child: Container(
                     height: 140,
@@ -217,10 +217,20 @@ class _MediaDetailsDialogState extends State<MediaDetailsDialog> {
                       ],
                     ),
                     clipBehavior: Clip.antiAlias,
-                    child: Image.file(
-                      File(_resolvedCoverPath!),
-                      fit: BoxFit.contain,
-                    ),
+                    child: _resolvedCoverPath != null && File(_resolvedCoverPath!).existsSync()
+                        ? Image.file(
+                            File(_resolvedCoverPath!),
+                            fit: BoxFit.contain,
+                          )
+                        : Image.asset(
+                            'artwork/App_logo.png',
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, __, ___) => const Icon(
+                              Icons.music_note,
+                              size: 72,
+                              color: Color(0xFF818CF8),
+                            ),
+                          ),
                   ),
                 ),
               ],

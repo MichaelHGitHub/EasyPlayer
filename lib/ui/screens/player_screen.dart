@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:file_selector/file_selector.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:window_manager/window_manager.dart';
@@ -254,7 +254,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     } else if (key == LogicalKeyboardKey.keyS) {
       _captureSnapshot();
     } else if (key == LogicalKeyboardKey.bracketLeft) {
-      final List<double> speeds = AppConstants.supportedPlaybackSpeeds;
+      const List<double> speeds = AppConstants.supportedPlaybackSpeeds;
       final int currIndex = speeds.indexWhere((s) => (s - _playerController.speed).abs() < 0.05);
       if (currIndex > 0) {
         _playerController.setSpeed(speeds[currIndex - 1]);
@@ -262,7 +262,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
         _playerController.setSpeed(speeds.first);
       }
     } else if (key == LogicalKeyboardKey.bracketRight) {
-      final List<double> speeds = AppConstants.supportedPlaybackSpeeds;
+      const List<double> speeds = AppConstants.supportedPlaybackSpeeds;
       final int currIndex = speeds.indexWhere((s) => (s - _playerController.speed).abs() < 0.05);
       if (currIndex != -1 && currIndex < speeds.length - 1) {
         _playerController.setSpeed(speeds[currIndex + 1]);
@@ -333,7 +333,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
       if (Platform.isAndroid) {
         filePath = await _appChannel.invokeMethod<String>('pickMediaFile');
       } else {
-        final XTypeGroup typeGroup = XTypeGroup(
+        const XTypeGroup typeGroup = XTypeGroup(
           label: 'media',
           extensions: <String>[
             ...AppConstants.audioExtensions,
@@ -455,9 +455,21 @@ class _PlayerScreenState extends State<PlayerScreen> {
                             ),
                           ),
                         )
-                      : const Text(
-                          'EasyPlayer',
-                          style: TextStyle(fontSize: 16),
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Image.asset(
+                              'artwork/App_logo.png',
+                              width: 26,
+                              height: 26,
+                              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                            ),
+                            const SizedBox(width: 8),
+                            const Text(
+                              'EasyPlayer',
+                              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                            ),
+                          ],
                         ),
                   actions: [
                     if (isDesktopViewport && !_isFullscreen)

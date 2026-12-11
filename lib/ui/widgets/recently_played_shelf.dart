@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../controllers/player_controller.dart';
 import '../../controllers/playlist_controller.dart';
 import '../../l10n/app_localizations.dart';
@@ -73,7 +73,7 @@ class _RecentlyPlayedShelfState extends State<RecentlyPlayedShelf> {
               children: [
                 Text(
                   l10n.recentlyPlayed,
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Colors.white),
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Colors.white),
                 ),
                 TextButton(
                   onPressed: _clearHistory,

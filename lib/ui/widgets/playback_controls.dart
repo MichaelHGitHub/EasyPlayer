@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../controllers/ab_repeat_controller.dart';
 import '../../controllers/caption_controller.dart';
 import '../../controllers/player_controller.dart';
@@ -100,8 +100,8 @@ class PlaybackControls extends StatelessWidget {
           begin: Alignment.bottomCenter,
           end: Alignment.topCenter,
           colors: [
-            Colors.black.withOpacity(0.85),
-            Colors.black.withOpacity(0.0),
+            Colors.black.withValues(alpha: 0.85),
+            Colors.black.withValues(alpha: 0.0),
           ],
         ),
       ),
@@ -304,7 +304,7 @@ class PlaybackControls extends StatelessWidget {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(l10n.transcriptMissing),
-                                    duration: Duration(seconds: 3),
+                                    duration: const Duration(seconds: 3),
                                   ),
                                 );
                               }

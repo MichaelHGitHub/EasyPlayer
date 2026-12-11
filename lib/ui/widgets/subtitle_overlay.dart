@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../controllers/caption_controller.dart';
 import '../../models/subtitle_cue.dart';
 
@@ -33,7 +33,7 @@ class SubtitleOverlay extends StatelessWidget {
             margin: const EdgeInsets.symmetric(horizontal: 24.0),
             padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.75),
+              color: Colors.black.withValues(alpha: 0.75),
               borderRadius: BorderRadius.circular(6.0),
             ),
             child: Text(
